@@ -1,0 +1,23 @@
+//trasformazione dilettavalenti
+
+cd ~/Desktop/progettocodifica/"progetto codifica"
+java -cp "saxon-he-13.0.jar:xmlresolver-6.0.23.jar:xmlresolver-6.0.23-data.jar" net.sf.saxon.Transform -s:codifica_floris_valenti.xml -xsl:trasformazione.xsl -o:output.html
+
+
+//trasformazione rebeccafloris
+
+cd "progetto codifica"
+java -cp ".;saxon-he-13.0.jar;xmlresolver-6.0.23.jar;xmlresolver-6.0.23-data.jar" net.sf.saxon.Transform -s:codifica_floris_valenti.xml -xsl:trasformazione.xsl -o:output.html
+
+
+//controllo well-formed (xmllint)
+
+cd ~/Desktop/progettocodifica/"progetto codifica"
+xmllint --noout codifica_floris_valenti.xml
+xmllint --noout trasformazione.xsl
+
+
+//validazione contro la grammatica consegnata (RelaxNG)
+
+cd ~/Desktop/progettocodifica/"progetto codifica"
+xmllint --noout --relaxng schema.rng codifica_floris_valenti.xml
